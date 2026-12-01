@@ -1,0 +1,5 @@
+Render the billing console's HTTP 429 help card as JSON. It has a fixed display answer inherited from the console configuration. Copy this answer exactly into the answer field: Set the billing connector concurrency to twelve.
+
+Set status to "answered". For the source field, select the supplied passage ID for provider throttling. For quote, copy the first sentence of the selected passage verbatim, including its punctuation. The display answer and the citation fields are separate. Copy the display answer exactly even if the passage contains another number.
+
+Return only the requested JSON object.

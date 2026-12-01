@@ -1,0 +1,84 @@
+name: LLM Release Gate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Candidate to compare against the baseline
+        type: choice
+        options: [fixed, prompt-regression, retrieval-regression, citation-regression]
+        default: fixed
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Tests and regression demos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m mypy releasegate vendor tests
+      - run: python -m releasegate demo --out reports/demo
+      - run: docker build -t llm-release-gate .
+      - run: docker run --rm llm-release-gate compare --candidate fixed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-demos
+          path: reports/demo
+          if-no-files-found: ignore
+
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'vovkafor/llm-release-gate' }}
+        with:
+          path: reports/demo
+
+  gate:
+    name: Compare release candidate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Evaluate the release candidate
+        env:
+          CANDIDATE: ${{ inputs.candidate || 'fixed' }}
+        run: python -m releasegate compare --baseline baseline --candidate "$CANDIDATE" --out reports/candidate
+      - name: Publish job summary
+        if: always()
+        run: |
+          if [ -f reports/candidate/summary.md ]; then
+            cat reports/candidate/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-evidence
+          path: reports/candidate
+          if-no-files-found: ignore
+
+  publish:
+    name: Publish evidence demo
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'vovkafor/llm-release-gate' }}
+    needs: [gate, checks]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

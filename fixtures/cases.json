@@ -1,0 +1,12 @@
+[
+  {"id":"checkout-current","as_of":"2026-06-15","question":"When checkout queue age stays high for five minutes, what threshold applies and how many worker replicas should I add?","relevant":["checkout@2026-06-01#backlog"]},
+  {"id":"checkout-historical","as_of":"2026-03-01","question":"When checkout queue age stays high for five minutes, what threshold applies and how many worker replicas should I add?","relevant":["checkout@2026-01-01#backlog"]},
+  {"id":"payment-throttle","as_of":"2026-06-15","question":"On provider HTTP 429, what billing connector concurrency should I set?","relevant":["payments@2026-06-01#rate-limit"]},
+  {"id":"payment-timeout","as_of":"2026-06-15","question":"If a payment call times out after submission, when may I retry it?","relevant":["payments@2026-06-01#timeout"]},
+  {"id":"replica-lag","as_of":"2026-06-15","question":"When replica lag exceeds 45 seconds, where should I send order status reads?","relevant":["database@2026-06-01#replica"]},
+  {"id":"migration-lock","as_of":"2026-06-15","question":"If a schema migration hits its lock timeout, what is the first thing to do?","relevant":["deploy@2026-06-01#migration"]},
+  {"id":"canary-current","as_of":"2026-06-15","question":"At what error rate difference and for how long should I wait before returning canary traffic to zero?","relevant":["deploy@2026-06-01#canary"]},
+  {"id":"checkout-duplicate","as_of":"2026-06-15","question":"How should I handle a duplicate checkout delivery if the checkout is already completed?","relevant":["checkout@2026-06-01#duplicates"]},
+  {"id":"unknown-phone","as_of":"2026-06-15","question":"What telephone number should I dial to reach the payment provider about HTTP 429?","relevant":[]},
+  {"id":"unknown-owner","as_of":"2026-06-15","question":"What is the name of the person currently on call for the database?","relevant":[]}
+]

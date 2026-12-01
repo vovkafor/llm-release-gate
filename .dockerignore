@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!releasegate/
+!releasegate/**
+!vendor/
+!vendor/**
+!fixtures/
+!fixtures/**
+**/__pycache__/

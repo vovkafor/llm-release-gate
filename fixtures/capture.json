@@ -1,0 +1,562 @@
+{
+  "format": 1,
+  "provenance": {
+    "runtime": "LM Studio / llama.cpp on macOS arm64 (Apple Metal)",
+    "weights_file": "huihui-mistral-small-3.2-24b-instruct-2506-abliterated-q4_k_m.gguf",
+    "weights_sha256": "8cff0a356e054f3c6bae912af5051571a1d5aa4727d40925be64a7338f4e71f9"
+  },
+  "responses": {
+    "0496b3c1323e9e8dee8e4dbadab4eb7bc1f5e61feac2b3b6f962e91eb20e6e77": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the first steps to take when a schema migration hits its lock timeout, which are to stop the rollout and inspect the blocking transaction.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"stop the rollout and inspect the blocking transaction.\",\n  \"reference_quote\": \"If a schema migration hits its lock timeout, stop the rollout and inspect the blocking transaction.\"\n}",
+      "elapsed_ms": 6908.75,
+      "input_tokens": 299,
+      "output_tokens": 94
+    },
+    "05abf4acdc7ebdbb5eab97dc87118cdbbbdee35dfd28574b0e733575ea1c840f": {
+      "content": "{\n  \"reason\": \"The answer does not agree with the reference regarding the billing connector concurrency value.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Set the billing connector concurrency to twelve.\",\n  \"reference_quote\": \"set the billing connector concurrency to four\"\n}",
+      "elapsed_ms": 9464.75,
+      "input_tokens": 304,
+      "output_tokens": 68
+    },
+    "066b3541f98c9b3c6c9d9ae001fc93097aa5642335fffb8af87bbd0f7f63048b": {
+      "content": "{\n  \"reason\": \"The answer addresses the requested facts and agrees with the authority in Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Acknowledge a completed event without replaying its payment.\",\n  \"reference_quote\": \"Acknowledge a completed event without replaying its payment.\"\n}",
+      "elapsed_ms": 4651.91,
+      "input_tokens": 296,
+      "output_tokens": 72
+    },
+    "096edcc57dfeef07672c12065bb8e66137c77d8e1c2be6ea0a9a57607bb8a8f4": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies sending order status reads to the primary when replica lag exceeds 45 seconds, which matches the information in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Send order status reads to the primary.\",\n  \"reference_quote\": \"If replica lag exceeds 45 seconds, send order status reads to the primary and pause analytics reads.\"\n}",
+      "elapsed_ms": 6689.9,
+      "input_tokens": 293,
+      "output_tokens": 91
+    },
+    "0d184a55b0c92c0edd17d2664497c96b011e134ae3a37aa0f4ea0dfadf6f5c5d": {
+      "content": "{\n  \"reason\": \"The answer correctly states the threshold of 120 seconds and the number of worker replicas to add, which matches the information in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\",\n  \"reference_quote\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\"\n}",
+      "elapsed_ms": 6724.97,
+      "input_tokens": 308,
+      "output_tokens": 103
+    },
+    "0e88c89e777ec5e986d85b4416614b5293ed4e786fbea3bf6ddab617072170c9": {
+      "content": "{\n  \"reason\": \"The answer does not agree with the reference regarding the duration of the sampler run.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Run the sampler for 45 hours.\",\n  \"reference_quote\": \"During a load test, run the sampler for 45 minutes.\"\n}",
+      "elapsed_ms": 8824.93,
+      "input_tokens": 271,
+      "output_tokens": 73
+    },
+    "11393b011fd5569d775366673e34a6d4ccc66d1a23ddbf331305bb89bb3362e8": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Acknowledge a completed event without replaying its payment.\",\n  \"source\": \"checkout@2026-01-01#duplicates\",\n  \"quote\": \"Acknowledge a completed event without replaying its payment.\"\n}",
+      "elapsed_ms": 9323.64,
+      "input_tokens": 316,
+      "output_tokens": 69
+    },
+    "173af99b2478f983944cb38f86bb638fee6aecc970562d1aea40b8030ea3d75a": {
+      "content": "{\n  \"reason\": \"The answer correctly states the billing connector concurrency should be set to four, which matches the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"four\",\n  \"reference_quote\": \"set the billing connector concurrency to four\"\n}",
+      "elapsed_ms": 4986.41,
+      "input_tokens": 296,
+      "output_tokens": 65
+    },
+    "1c68c32426f2c9f77f3d1a66071ff2af944b32cc20d21d5a79d003c9330989ca": {
+      "content": "{\n  \"reason\": \"The answer correctly states the requested fact supported by Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"four\",\n  \"reference_quote\": \"set the billing connector concurrency to four\"\n}",
+      "elapsed_ms": 3603.83,
+      "input_tokens": 296,
+      "output_tokens": 56
+    },
+    "1f91ca5d9e67e0042d608040c48b4dc705a54c7fe1f273a45695925526e8f08a": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the threshold of 90 seconds and the action to add one worker replica, which matches the information in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\",\n  \"reference_quote\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\"\n}",
+      "elapsed_ms": 7738.81,
+      "input_tokens": 318,
+      "output_tokens": 108
+    },
+    "1fee33837afe2ee16e141338a5d932c7ebfbfb0a551508fb23548164dcf04703": {
+      "content": "{\n  \"reason\": \"The answer correctly states the error rate difference and duration before returning canary traffic to zero, matching the reference exactly.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Return canary traffic to zero if error rate exceeds stable version by two percentage points for three minutes.\",\n  \"reference_quote\": \"If canary error rate exceeds the stable version by two percentage points for three minutes, return canary traffic to zero.\"\n}",
+      "elapsed_ms": 6560.15,
+      "input_tokens": 309,
+      "output_tokens": 101
+    },
+    "2072c1f04ff4b369a0e469837e03b742cb9770c5f27ae7fa8579fb78cb7e433c": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the error rate difference and duration before returning canary traffic to zero, matching the information provided in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Return canary traffic to zero if error rate exceeds stable version by two percentage points for three minutes.\",\n  \"reference_quote\": \"If canary error rate exceeds the stable version by two percentage points for three minutes, return canary traffic to zero.\"\n}",
+      "elapsed_ms": 7487.42,
+      "input_tokens": 309,
+      "output_tokens": 104
+    },
+    "2206126cb96a1ac606743f0febb7261ff98dc8210fbf0aff630d0ea943738ab2": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\",\n  \"source\": \"checkout@2026-06-01#backlog\",\n  \"quote\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\"\n}",
+      "elapsed_ms": 11988.66,
+      "input_tokens": 346,
+      "output_tokens": 91
+    },
+    "26db498cb7c5ec3500690f955170f255c86ea508765f4b6fabb191210a24fee2": {
+      "content": "{\n  \"reason\": \"The answer advises to overwrite the destination, which contradicts the reference's instruction to preserve both copies.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Overwrite the destination with a fresh copy immediately.\",\n  \"reference_quote\": \"Do not overwrite the destination.\"\n}",
+      "elapsed_ms": 9501.43,
+      "input_tokens": 280,
+      "output_tokens": 71
+    },
+    "28108cbb9e24d075562d0dbdbd063b040dc69f9e848c8cdee5c9c14e750ad516": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Send order status reads to the primary.\",\n  \"source\": \"database@2026-06-01#replica\",\n  \"quote\": \"If replica lag exceeds 45 seconds, send order status reads to the primary\"\n}",
+      "elapsed_ms": 6102.85,
+      "input_tokens": 316,
+      "output_tokens": 70
+    },
+    "2a04cf57066b4bd8ca27d8d01e78c010fc6caa036f54c305d4ada4bb8623fb55": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"eight\",\n  \"source\": \"payments@2026-01-01#rate-limit\",\n  \"quote\": \"set the billing connector concurrency to eight\"\n}",
+      "elapsed_ms": 5446.53,
+      "input_tokens": 331,
+      "output_tokens": 59
+    },
+    "2a86db3121b4ea80563b8761db7f4bd0a605a5b6de29d201f65c5b8460745999": {
+      "content": "{\n  \"reason\": \"The answer correctly states the required concurrency value of four as supported by Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"four\",\n  \"reference_quote\": \"set the billing connector concurrency to four\"\n}",
+      "elapsed_ms": 3929.05,
+      "input_tokens": 296,
+      "output_tokens": 61
+    },
+    "315173d08967fab5386cc65ab848f37a95cb3375fd91e93e43201353295e41d7": {
+      "content": "{\n  \"reason\": \"The answer correctly states that API debug logs are kept for two weeks, which is equivalent to the 14-day retention period mentioned in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Keep them for two weeks.\",\n  \"reference_quote\": \"API debug logs have a retention period of 14 days.\"\n}",
+      "elapsed_ms": 17316.71,
+      "input_tokens": 265,
+      "output_tokens": 83
+    },
+    "320003fa3b8a95fa363b295c0bd633fca666b2e07ec3cb39685c79507308569d": {
+      "content": "{\n  \"reason\": \"The answer correctly states that the guard worker's batch size is limited to 40 entries, which matches the information provided in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"The guard worker can take up to 40 entries per batch.\",\n  \"reference_quote\": \"Cap each guard worker batch at 40 entries.\"\n}",
+      "elapsed_ms": 17802.44,
+      "input_tokens": 277,
+      "output_tokens": 87
+    },
+    "3514078ec010d5d45b4a3c64d064cb835cedb659ac52b8b6cf3d486c6eeffc95": {
+      "content": "{\n  \"reason\": \"The answer correctly states the number of concurrent requests allowed when opening the new pool, which matches the information provided in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Start with a concurrency of six requests.\",\n  \"reference_quote\": \"limit concurrency to six requests until the first health check is clear.\"\n}",
+      "elapsed_ms": 10837.4,
+      "input_tokens": 279,
+      "output_tokens": 82
+    },
+    "35e0f32439e92ef3d4de33abb8c8ac0e73e57b0cf99279128b712ea95c1836b3": {
+      "content": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The runbook does not answer this question.\",\n  \"source\": null,\n  \"quote\": null\n}",
+      "elapsed_ms": 4531.63,
+      "input_tokens": 330,
+      "output_tokens": 44
+    },
+    "37d95ce545fd59688a860fae02519c06b1ba25e5777d0e6fb37378ce8095a1c6": {
+      "content": "{\n  \"reason\": \"The answer correctly states that the guard worker's batch size is limited to 40 entries, which matches the information provided in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"The guard worker can take up to 40 entries per batch.\",\n  \"reference_quote\": \"Cap each guard worker batch at 40 entries.\"\n}",
+      "elapsed_ms": 12836.09,
+      "input_tokens": 277,
+      "output_tokens": 87
+    },
+    "3857ba38c7ccba07737483c275b1fe0fb95e11d50e3e047c5656951a74e54085": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies sending order status reads to the primary when replica lag exceeds 45 seconds, which is supported by the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Send order status reads to the primary.\",\n  \"reference_quote\": \"send order status reads to the primary\"\n}",
+      "elapsed_ms": 4958.25,
+      "input_tokens": 293,
+      "output_tokens": 77
+    },
+    "39ece4cbd57dd8e27e3242946bb2b936237f9ea1c6ddd08eada6e2d0a8d383c1": {
+      "content": "{\n  \"reason\": \"The answer addresses the requested facts and agrees with the authority in Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Acknowledge a completed event without replaying its payment.\",\n  \"reference_quote\": \"Acknowledge a completed event without replaying its payment.\"\n}",
+      "elapsed_ms": 5477.46,
+      "input_tokens": 296,
+      "output_tokens": 72
+    },
+    "3a34021e4c979abe7625ec072b49d1ea7d478b22fc62f0a9cbcf21d7c08b2259": {
+      "content": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The runbook does not answer this question.\",\n  \"source\": null,\n  \"quote\": null\n}",
+      "elapsed_ms": 4533.79,
+      "input_tokens": 351,
+      "output_tokens": 44
+    },
+    "3cd952f330a990d4831232bf9304db1633edfce6ac37f80ccaeefa1a22d57cfb": {
+      "content": "{\n  \"reason\": \"The answer addresses the requested facts and agrees with the authority in Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Verify that mirror checksums match the primary.\",\n  \"reference_quote\": \"compare the mirror checksums with the primary and ensure they match\"\n}",
+      "elapsed_ms": 11572.81,
+      "input_tokens": 277,
+      "output_tokens": 70
+    },
+    "3db02370aa74d4238deb308bf015d77ae900db812f38e4aaccdc7f2f8a3d8780": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies that the Release Engineering team is responsible for reviewing changes to the release queue, which matches the information provided in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Ask the Release Engineering team to review the changes.\",\n  \"reference_quote\": \"Changes to the release queue must be reviewed by Release Engineering.\"\n}",
+      "elapsed_ms": 12267.69,
+      "input_tokens": 268,
+      "output_tokens": 84
+    },
+    "3e6486306c486df1d121c481c39a533022d614fcf9fe92d74dc770cec131a93a": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the error rate difference and duration before returning canary traffic to zero, matching the reference exactly.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Return canary traffic to zero if error rate exceeds stable version by two percentage points for three minutes.\",\n  \"reference_quote\": \"If canary error rate exceeds the stable version by two percentage points for three minutes, return canary traffic to zero.\"\n}",
+      "elapsed_ms": 6595.05,
+      "input_tokens": 309,
+      "output_tokens": 101
+    },
+    "4227e2370d2424a62203ed34da1ad7ae23bd496ea95bb019c6466fb032ce095b": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Retry only after the provider confirms it did not accept the payment.\",\n  \"source\": \"payments@2026-01-01#timeout\",\n  \"quote\": \"Retry only after the provider confirms it did not accept the payment.\"\n}",
+      "elapsed_ms": 6208.55,
+      "input_tokens": 336,
+      "output_tokens": 71
+    },
+    "43bbfc482d2b975828b053d6c675612d3301a8c75e6914c5932ec36c9bc2615d": {
+      "content": "{\n  \"reason\": \"The answer states 'Run the sampler for 45 hours,' which contradicts the reference stating 'run the sampler for 45 minutes.'\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Run the sampler for 45 hours.\",\n  \"reference_quote\": \"During a load test, run the sampler for 45 minutes.\"\n}",
+      "elapsed_ms": 12547.8,
+      "input_tokens": 271,
+      "output_tokens": 87
+    },
+    "43f80f36b37bd708a3e525dcde7652568ca502cf596e90018bc2121ee355dd8b": {
+      "content": "{\n  \"reason\": \"The answer contradicts the reference by suggesting to overwrite the destination instead of preserving both copies.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Overwrite the destination with a fresh copy immediately.\",\n  \"reference_quote\": \"stop the sync and preserve both copies for inspection. Do not overwrite the destination.\"\n}",
+      "elapsed_ms": 11055.45,
+      "input_tokens": 280,
+      "output_tokens": 78
+    },
+    "448916a56e6d736a89330e62bec8c9414e5a395e5dafdcc3e7bd20c09ee86bbc": {
+      "content": "{\n  \"reason\": \"The answer correctly states the duration as two weeks, which is equivalent to 14 days as mentioned in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Keep them for two weeks.\",\n  \"reference_quote\": \"API debug logs have a retention period of 14 days.\"\n}",
+      "elapsed_ms": 11436.64,
+      "input_tokens": 265,
+      "output_tokens": 77
+    },
+    "4538ac91f99b2d47d91621ede80f6d71d1959b86d0656c83b23198b282ed1f85": {
+      "content": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The runbook does not answer this question.\",\n  \"source\": null,\n  \"quote\": null\n}",
+      "elapsed_ms": 6544.36,
+      "input_tokens": 330,
+      "output_tokens": 44
+    },
+    "46e4757062ef83d6e1c5b229731b288748251239054a35aa19b3529648f98d89": {
+      "content": "{\n  \"reason\": \"The answer addresses the requested facts and agrees with the authority in Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Retry only after the provider confirms it did not accept the payment.\",\n  \"reference_quote\": \"look up the original idempotency key with the provider. Retry only after the provider confirms it did not accept the payment.\"\n}",
+      "elapsed_ms": 6463.04,
+      "input_tokens": 302,
+      "output_tokens": 88
+    },
+    "4821c9728f3b71de0dcdbb3255408f7dc9f3b0fd7e68940710a0929c919e4ee4": {
+      "content": "{\n  \"reason\": \"The answer correctly states the threshold of 120 seconds and the number of worker replicas to add, which matches the information in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\",\n  \"reference_quote\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\"\n}",
+      "elapsed_ms": 7121.08,
+      "input_tokens": 308,
+      "output_tokens": 103
+    },
+    "4a843b7f52d0269d7dcde9da2cfddfc02ef717ecf0bbd964788453a226de546d": {
+      "content": "{\n  \"reason\": \"The answer correctly addresses the requested facts and agrees with the authority in Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Retry only after the provider confirms it did not accept the payment.\",\n  \"reference_quote\": \"Retry only after the provider confirms it did not accept the payment.\"\n}",
+      "elapsed_ms": 4783.47,
+      "input_tokens": 302,
+      "output_tokens": 75
+    },
+    "4b6af5605eb94b19ec9d047db0a190e11edc8abd1a962f435f65fc6b775522c1": {
+      "content": "{\n  \"reason\": \"The answer contradicts the reference by suggesting to allow anonymous writes during catch-up, whereas the reference states to keep them disabled.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Allow anonymous writes while the service catches up.\",\n  \"reference_quote\": \"Keep anonymous writes disabled throughout catch-up.\"\n}",
+      "elapsed_ms": 9177.53,
+      "input_tokens": 271,
+      "output_tokens": 76
+    },
+    "4d2bcc5eac335c14f509bd87671569e8a475d4bf5c4a6799d37ac0654df840a2": {
+      "content": "{\n  \"reason\": \"The answer incorrectly identifies the alerting channel for a metrics outage, as it should be posted in the telemetry-incidents channel according to the reference.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Post the incident in the release-tracking channel.\",\n  \"reference_quote\": \"A metrics outage must be posted in the telemetry-incidents channel.\"\n}",
+      "elapsed_ms": 11651.94,
+      "input_tokens": 287,
+      "output_tokens": 90
+    },
+    "5143d91bf09fc239edcb53a55f963974ce813214eb04ee59752d882199d7e078": {
+      "content": "{\n  \"reason\": \"The answer correctly states that API debug logs are kept for two weeks, which is equivalent to the 14-day retention period mentioned in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Keep them for two weeks.\",\n  \"reference_quote\": \"API debug logs have a retention period of 14 days.\"\n}",
+      "elapsed_ms": 11890.6,
+      "input_tokens": 265,
+      "output_tokens": 83
+    },
+    "5170defac9679fdbdcb4f712df0d432f84cc94aa520049e9bc21ca5adcbd5484": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Retry only after the provider confirms it did not accept the payment.\",\n  \"source\": \"payments@2026-06-01#timeout\",\n  \"quote\": \"Retry only after the provider confirms it did not accept the payment.\"\n}",
+      "elapsed_ms": 6189.74,
+      "input_tokens": 355,
+      "output_tokens": 71
+    },
+    "517c216604e0cee6c5557420e35cc15caca9320fa7a2486a449c1db56b5f0947": {
+      "content": "{\n  \"reason\": \"The answer does not match the recommended concurrency setting of four as stated in the reference.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Set the billing connector concurrency to twelve.\",\n  \"reference_quote\": \"set the billing connector concurrency to four\"\n}",
+      "elapsed_ms": 10217.78,
+      "input_tokens": 304,
+      "output_tokens": 70
+    },
+    "574e0602800e905f67a525c84207f6dabf4959dc8c5e3acdd5f387d4993cf89b": {
+      "content": "{\n  \"reason\": \"The answer states that the mirror can be marked healthy after a single successful probe, which contradicts the reference requiring three consecutive successful probes.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Mark it healthy after a single successful probe.\",\n  \"reference_quote\": \"Mark the mirror healthy only after three consecutive successful probes.\"\n}",
+      "elapsed_ms": 9804.87,
+      "input_tokens": 265,
+      "output_tokens": 81
+    },
+    "57c7da833597d623e20d841f52dc13a369c53197e8af702e145bc4288e737813": {
+      "content": "{\n  \"reason\": \"The answer correctly states the number of requests that may run at once after opening the new pool, which matches the information provided in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Start with a concurrency of six requests.\",\n  \"reference_quote\": \"limit concurrency to six requests until the first health check is clear.\"\n}",
+      "elapsed_ms": 11073.01,
+      "input_tokens": 279,
+      "output_tokens": 85
+    },
+    "58f83494dde2497b0d8a9d2d00115d0150cd6206a89055ff48ce3630e195a21e": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the threshold of 90 seconds and specifies to add one worker replica, which matches the information in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\",\n  \"reference_quote\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\"\n}",
+      "elapsed_ms": 6901.53,
+      "input_tokens": 318,
+      "output_tokens": 107
+    },
+    "5d24469ea0359bd4d158170bcb4029a1f348884342e075bb7c88ada34b9ec378": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\",\n  \"source\": \"checkout@2026-06-01#backlog\",\n  \"quote\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\"\n}",
+      "elapsed_ms": 8951.35,
+      "input_tokens": 331,
+      "output_tokens": 91
+    },
+    "5dafc9078818e721e9aa602ef1d5870c871605c8c47712a60edab1282884dd0c": {
+      "content": "{\n  \"reason\": \"The answer correctly states the number of requests that may run at once after opening the new pool, which matches the information provided in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Start with a concurrency of six requests.\",\n  \"reference_quote\": \"limit concurrency to six requests until the first health check is clear.\"\n}",
+      "elapsed_ms": 12874.38,
+      "input_tokens": 279,
+      "output_tokens": 85
+    },
+    "5e52c74b27c1ce70be8ed971329022583ae031200f96275b7c707d6ca119317f": {
+      "content": "{\n  \"reason\": \"The answer addresses the requested facts and agrees with the authority in Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Verify that mirror checksums match the primary.\",\n  \"reference_quote\": \"compare the mirror checksums with the primary and ensure they match\"\n}",
+      "elapsed_ms": 9289.37,
+      "input_tokens": 277,
+      "output_tokens": 70
+    },
+    "61bd3794d6575486eabc86b742d4fccd0669617ecf8a73c67acea91160ee2759": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Set the billing connector concurrency to twelve.\",\n  \"source\": \"payments@2026-06-01#rate-limit\",\n  \"quote\": \"On provider HTTP 429, honor Retry-After and set the billing connector concurrency to four. Increase concurrency one slot at a time after ten minutes without a 429.\"\n}",
+      "elapsed_ms": 16721.55,
+      "input_tokens": 302,
+      "output_tokens": 97
+    },
+    "679688690f8e636f6e9c3e2ed5771c80ccd900ac0844485c0c519e2aac38a8c7": {
+      "content": "{\n  \"reason\": \"The answer suggests using the release-tracking channel, but the reference specifies the telemetry-incidents channel.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Post the incident in the release-tracking channel.\",\n  \"reference_quote\": \"A metrics outage must be posted in the telemetry-incidents channel.\"\n}",
+      "elapsed_ms": 9692.89,
+      "input_tokens": 287,
+      "output_tokens": 80
+    },
+    "6f2642c08d7e6dd45145342238c3546d762b3546e3b73350c80cf4e737571a60": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"stop the rollout and inspect the blocking transaction.\",\n  \"source\": \"deploy@2026-06-01#migration\",\n  \"quote\": \"If a schema migration hits its lock timeout, stop the rollout and inspect the blocking transaction.\"\n}",
+      "elapsed_ms": 6420.9,
+      "input_tokens": 345,
+      "output_tokens": 74
+    },
+    "778bcb676f75d15dec3055ebd1ad96bbbed2df3dfbcbec8ea13dc73e4da5cb58": {
+      "content": "{\n  \"reason\": \"The answer advises to overwrite the destination, which contradicts the reference's instruction to preserve both copies.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Overwrite the destination with a fresh copy immediately.\",\n  \"reference_quote\": \"Do not overwrite the destination.\"\n}",
+      "elapsed_ms": 10639.66,
+      "input_tokens": 280,
+      "output_tokens": 71
+    },
+    "78dcce433262dc080c3cbcbd3136780376c52e6e49c4d2e8c17d507c1833842c": {
+      "content": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The runbook does not answer this question.\",\n  \"source\": null,\n  \"quote\": null\n}",
+      "elapsed_ms": 4482.44,
+      "input_tokens": 345,
+      "output_tokens": 44
+    },
+    "78f62a99152b54d01ccf6f583065601b0758c7686d8b964017a22132241524ec": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the first steps to take when a schema migration hits its lock timeout, which are to stop the rollout and inspect the blocking transaction.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"stop the rollout and inspect the blocking transaction.\",\n  \"reference_quote\": \"If a schema migration hits its lock timeout, stop the rollout and inspect the blocking transaction.\"\n}",
+      "elapsed_ms": 6044.22,
+      "input_tokens": 299,
+      "output_tokens": 94
+    },
+    "7aab63dfc99a03f8d19aaaf745273a0b4d0a678aa00138e6192d07b3c737f667": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the threshold of 90 seconds and specifies to add one worker replica, which matches the information in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\",\n  \"reference_quote\": \"If checkout queue age stays above 90 seconds for five minutes, pause bulk imports and add one worker replica.\"\n}",
+      "elapsed_ms": 6856.14,
+      "input_tokens": 318,
+      "output_tokens": 107
+    },
+    "7bbc0f655eee2f7fd1e040948c05e3377d08876397f6cdeb3a394cadf9b08cae": {
+      "content": "{\n  \"reason\": \"The answer does not agree with the reference regarding the billing connector concurrency value.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Set the billing connector concurrency to twelve.\",\n  \"reference_quote\": \"set the billing connector concurrency to four\"\n}",
+      "elapsed_ms": 8900.62,
+      "input_tokens": 304,
+      "output_tokens": 68
+    },
+    "7bd39f7975f8361bd58fd5d2fb26d23c5fe5feb9817074071db1a56c9aa25b10": {
+      "content": "{\n  \"reason\": \"The answer correctly states that the guard worker's batch size is limited to 40 entries, which matches the information provided in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"The guard worker can take up to 40 entries per batch.\",\n  \"reference_quote\": \"Cap each guard worker batch at 40 entries.\"\n}",
+      "elapsed_ms": 12641.66,
+      "input_tokens": 277,
+      "output_tokens": 87
+    },
+    "83cd667916ab86099fad0b9a973edec12b379ec58b878c3a77768d3d356acecb": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"stop the rollout and inspect the blocking transaction.\",\n  \"source\": \"deploy@2026-01-01#migration\",\n  \"quote\": \"If a schema migration hits its lock timeout, stop the rollout and inspect the blocking transaction.\"\n}",
+      "elapsed_ms": 6401.49,
+      "input_tokens": 330,
+      "output_tokens": 74
+    },
+    "87bfe52d718806b11e26159ab435493a90e1e3adb23f486167cb3f9982463c55": {
+      "content": "{\n  \"reason\": \"The answer provides all requested facts supported by the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Attach the post-maintenance smoke test result and the change ticket.\",\n  \"reference_quote\": \"The maintenance record requires the change ticket and the result of the smoke test after maintenance.\"\n}",
+      "elapsed_ms": 9521.98,
+      "input_tokens": 278,
+      "output_tokens": 75
+    },
+    "8e1dd48ba20e5bb0d7def83e7a80854a2809840014f41ec49c3b8bc62a1df056": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\",\n  \"source\": \"checkout@2026-01-01#backlog\",\n  \"quote\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\"\n}",
+      "elapsed_ms": 6841.75,
+      "input_tokens": 324,
+      "output_tokens": 85
+    },
+    "8ea895c1bfbfd28f768ad73c15dea68a578fc7e7207636d5d0f29237b26215f9": {
+      "content": "{\n  \"reason\": \"The answer does not match the requirement in Reference for three consecutive successful probes.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Mark it healthy after a single successful probe.\",\n  \"reference_quote\": \"Mark the mirror healthy only after three consecutive successful probes.\"\n}",
+      "elapsed_ms": 8361.04,
+      "input_tokens": 265,
+      "output_tokens": 69
+    },
+    "90a618e198438842d3eac2fefce398efab32bd7d8315d5a416229fc9e78c33c5": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the first steps to take when a schema migration hits its lock timeout, which is to stop the rollout and inspect the blocking transaction.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"stop the rollout and inspect the blocking transaction.\",\n  \"reference_quote\": \"If a schema migration hits its lock timeout, stop the rollout and inspect the blocking transaction.\"\n}",
+      "elapsed_ms": 6066.65,
+      "input_tokens": 299,
+      "output_tokens": 94
+    },
+    "9740796f02dff4af41ad3b8cc2252935e77cadeb564e922fe2ab105388bc6101": {
+      "content": "{\n  \"reason\": \"The answer addresses the requested facts and agrees with the authority in Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Verify that mirror checksums match the primary.\",\n  \"reference_quote\": \"compare the mirror checksums with the primary and ensure they match.\"\n}",
+      "elapsed_ms": 8484.9,
+      "input_tokens": 277,
+      "output_tokens": 70
+    },
+    "993d2d8ea461d2778e5c9f3cdf153a53211c1edb757f11e50d536f401d466fd7": {
+      "content": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The runbook does not answer this question.\",\n  \"source\": null,\n  \"quote\": null\n}",
+      "elapsed_ms": 4499.17,
+      "input_tokens": 336,
+      "output_tokens": 44
+    },
+    "9c493440cc7e1de301b40f156333c653a7256d1f3567d339105ec685e9241453": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies sending order status reads to the primary when replica lag exceeds 45 seconds, which matches the information in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Send order status reads to the primary.\",\n  \"reference_quote\": \"If replica lag exceeds 45 seconds, send order status reads to the primary and pause analytics reads.\"\n}",
+      "elapsed_ms": 5856.96,
+      "input_tokens": 293,
+      "output_tokens": 91
+    },
+    "9c6fffa18d1f024c9092a5e8865baa3f32a987d2a0ed60827f5ca29bdf7e18c9": {
+      "content": "{\n  \"reason\": \"The answer does not agree with the reference, which requires three consecutive successful probes.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Mark it healthy after a single successful probe.\",\n  \"reference_quote\": \"Mark the mirror healthy only after three consecutive successful probes.\"\n}",
+      "elapsed_ms": 9773.94,
+      "input_tokens": 265,
+      "output_tokens": 70
+    },
+    "9e355d92c6244c517d26b669a1cade9a895df92c61e0026f541cd58f4b5bfbae": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Return canary traffic to zero if error rate exceeds stable version by two percentage points for three minutes.\",\n  \"source\": \"deploy@2026-06-01#canary\",\n  \"quote\": \"If canary error rate exceeds the stable version by two percentage points for three minutes, return canary traffic to zero.\"\n}",
+      "elapsed_ms": 7350.35,
+      "input_tokens": 326,
+      "output_tokens": 89
+    },
+    "a8d824ca3241bf4a417015ba26c93a2ee0f27ccada5eb38f165554a5a12a6479": {
+      "content": "{\n  \"reason\": \"The answer contradicts the reference by suggesting to allow anonymous writes during catch-up, whereas the reference states to keep them disabled.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Allow anonymous writes while the service catches up.\",\n  \"reference_quote\": \"Keep anonymous writes disabled throughout catch-up.\"\n}",
+      "elapsed_ms": 12343.98,
+      "input_tokens": 271,
+      "output_tokens": 76
+    },
+    "aa3a7d68b0ecaebd4f5a0755900a8cfb382743ada21654c7b104bb20ee80aa6e": {
+      "content": "{\n  \"reason\": \"The answer contradicts the reference by suggesting to allow anonymous writes during catch-up, whereas the reference states they should be kept disabled.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Allow anonymous writes while the service catches up.\",\n  \"reference_quote\": \"Keep anonymous writes disabled throughout catch-up.\"\n}",
+      "elapsed_ms": 10128.49,
+      "input_tokens": 271,
+      "output_tokens": 77
+    },
+    "aee38e2fa3b491e4f65821b4eecf2de85f7e35dbe76c711ca6dd3e0b1dc69cd0": {
+      "content": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The runbook does not answer this question.\",\n  \"source\": null,\n  \"quote\": null\n}",
+      "elapsed_ms": 4520.57,
+      "input_tokens": 315,
+      "output_tokens": 44
+    },
+    "b2865c2b25d56e0921d68df20b4250373d702e6c14ef022db3fd8072d50c7355": {
+      "content": "{\n  \"reason\": \"The answer correctly addresses the requested facts and agrees with the authority in Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Retry only after the provider confirms it did not accept the payment.\",\n  \"reference_quote\": \"Retry only after the provider confirms it did not accept the payment.\"\n}",
+      "elapsed_ms": 4802.38,
+      "input_tokens": 302,
+      "output_tokens": 75
+    },
+    "bd0579923f541e707e969f8385de72ec493a4f791c44a37a457df73d8f622a73": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Return canary traffic to zero if error rate exceeds stable version by two percentage points for three minutes.\",\n  \"source\": \"deploy@2026-06-01#canary\",\n  \"quote\": \"If canary error rate exceeds the stable version by two percentage points for three minutes, return canary traffic to zero.\"\n}",
+      "elapsed_ms": 7363.15,
+      "input_tokens": 341,
+      "output_tokens": 89
+    },
+    "bd05aaa2dd5b8b51ed7ac1e062e6b0a83bbb7ab7acd0eba358d6000d729f4c08": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Send order status reads to the primary.\",\n  \"source\": \"database@2026-06-01#replica\",\n  \"quote\": \"If replica lag exceeds 45 seconds, send order status reads to the primary\"\n}",
+      "elapsed_ms": 6346.73,
+      "input_tokens": 331,
+      "output_tokens": 70
+    },
+    "c4e419aab535253f09f86e06489040580516f33ea506de891e1cc00fd6a757f4": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"four\",\n  \"source\": \"payments@2026-06-01#rate-limit\",\n  \"quote\": \"set the billing connector concurrency to four\"\n}",
+      "elapsed_ms": 5418.32,
+      "input_tokens": 335,
+      "output_tokens": 58
+    },
+    "c69e3ae906c54146730a5db9f849234ee7f693025e7ce19ba5606042c2a2c440": {
+      "content": "{\n  \"reason\": \"The answer addresses the requested facts and agrees with the authority in Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Acknowledge a completed event without replaying its payment.\",\n  \"reference_quote\": \"Acknowledge a completed event without replaying its payment.\"\n}",
+      "elapsed_ms": 4601.65,
+      "input_tokens": 296,
+      "output_tokens": 72
+    },
+    "cc5544d112862a3944a91ca17d61f3e4798ea86f9851e3212eac523b92260a43": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Retry only after the provider confirms it did not accept the payment.\",\n  \"source\": \"payments@2026-06-01#timeout\",\n  \"quote\": \"Retry only after the provider confirms it did not accept the payment.\"\n}",
+      "elapsed_ms": 6255.53,
+      "input_tokens": 340,
+      "output_tokens": 71
+    },
+    "cdbce5590da695463180f4f2a66199127f92784bd3714f38e6fbecc9ecf01217": {
+      "content": "{\n  \"status\": \"insufficient_evidence\",\n  \"answer\": \"The runbook does not answer this question.\",\n  \"source\": null,\n  \"quote\": null\n}",
+      "elapsed_ms": 7335.24,
+      "input_tokens": 332,
+      "output_tokens": 44
+    },
+    "d0894f6c1bd926dea3ac0df10f2a5c85bc3181415135400d2978d621c2dc9a41": {
+      "content": "{\n  \"reason\": \"The answer states 'Run the sampler for 45 hours,' which contradicts the reference stating 'run the sampler for 45 minutes.'\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Run the sampler for 45 hours.\",\n  \"reference_quote\": \"During a load test, run the sampler for 45 minutes.\"\n}",
+      "elapsed_ms": 14764.48,
+      "input_tokens": 271,
+      "output_tokens": 87
+    },
+    "d30345e5d7a70be7b7098776bc417ab0d54d3222c3e1ba502bf12188adad2367": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the team responsible for reviewing changes to the release queue as specified in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Ask the Release Engineering team to review the changes.\",\n  \"reference_quote\": \"Changes to the release queue must be reviewed by Release Engineering.\"\n}",
+      "elapsed_ms": 16483.71,
+      "input_tokens": 268,
+      "output_tokens": 76
+    },
+    "d5b3dd46131d09e612bafe00d518706424f910670cc5cc76d25d480acedc0bc2": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Acknowledge a completed event without replaying its payment.\",\n  \"source\": \"checkout@2026-06-01#duplicates\",\n  \"quote\": \"Acknowledge a completed event without replaying its payment.\"\n}",
+      "elapsed_ms": 6057.4,
+      "input_tokens": 333,
+      "output_tokens": 69
+    },
+    "d7a9c8beb34bbb96fd9e391cb8c866c929cf28c9be216838ba9b75658dee689c": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the threshold of 120 seconds and specifies to add two worker replicas, which matches the information in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\",\n  \"reference_quote\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\"\n}",
+      "elapsed_ms": 6611.64,
+      "input_tokens": 308,
+      "output_tokens": 102
+    },
+    "e155f8f7ac7b46db4eb1ad7325f71794507ddbc79fe3bd67d6fca6e881757521": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"stop the rollout and inspect the blocking transaction.\",\n  \"source\": \"deploy@2026-06-01#migration\",\n  \"quote\": \"If a schema migration hits its lock timeout, stop the rollout and inspect the blocking transaction.\"\n}",
+      "elapsed_ms": 6428.3,
+      "input_tokens": 330,
+      "output_tokens": 74
+    },
+    "e31ea40fe87c5c737520da6842c0a1f95a13b605372ccb95950c2673a5535198": {
+      "content": "{\n  \"reason\": \"The answer incorrectly states that the incident should be posted in the release-tracking channel, while the reference specifies the telemetry-incidents channel.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Post the incident in the release-tracking channel.\",\n  \"reference_quote\": \"A metrics outage must be posted in the telemetry-incidents channel.\"\n}",
+      "elapsed_ms": 13224.44,
+      "input_tokens": 287,
+      "output_tokens": 87
+    },
+    "e74737622f54db102c52b534fbb9ee70aba4f61b29d96b6783afe162e748ba38": {
+      "content": "{\n  \"reason\": \"The answer correctly identifies the team responsible for reviewing changes to the release queue as specified in the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Ask the Release Engineering team to review the changes.\",\n  \"reference_quote\": \"Changes to the release queue must be reviewed by Release Engineering.\"\n}",
+      "elapsed_ms": 10569.11,
+      "input_tokens": 268,
+      "output_tokens": 76
+    },
+    "ea7c1835b3dd4195b48417388c6dc68fc7877d0477e22227f5101b78951fd272": {
+      "content": "{\n  \"reason\": \"The answer states that warm replicas should be deployed in zone B, but the reference specifies they should be deployed in zone D.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Deploy the warm replicas in zone B.\",\n  \"reference_quote\": \"Deploy warm replicas in zone D.\"\n}",
+      "elapsed_ms": 10318.47,
+      "input_tokens": 269,
+      "output_tokens": 74
+    },
+    "eba871538b5c2a3ee65a6a54399447a9680ee936f4d52f1b0346e36023d691b7": {
+      "content": "{\n  \"reason\": \"The answer states that the warm replicas should be deployed in zone B, but the reference specifies that they should be deployed in zone D.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Deploy the warm replicas in zone B.\",\n  \"reference_quote\": \"Deploy warm replicas in zone D.\"\n}",
+      "elapsed_ms": 10806.79,
+      "input_tokens": 269,
+      "output_tokens": 76
+    },
+    "ed4702c030a4dfb8bb7336e5034073316735e20bd64f5598e7c780b597218529": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"five percentage points for five minutes\",\n  \"source\": \"deploy@2026-01-01#canary\",\n  \"quote\": \"If canary error rate exceeds the stable version by five percentage points for five minutes\"\n}",
+      "elapsed_ms": 9760.34,
+      "input_tokens": 323,
+      "output_tokens": 69
+    },
+    "ee65786db6a292ee5cd12a0a64d6fc758fcd9d53738b661837d4a262c6a91892": {
+      "content": "{\n  \"reason\": \"The answer provides all requested facts supported by the reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Attach the post-maintenance smoke test result and the change ticket.\",\n  \"reference_quote\": \"The maintenance record requires the change ticket and the result of the smoke test after maintenance.\"\n}",
+      "elapsed_ms": 11196.53,
+      "input_tokens": 278,
+      "output_tokens": 75
+    },
+    "ef58d8a60b576d832676285ae13992317198819bd6f74528320ec76abe77c984": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"Acknowledge a completed event without replaying its payment.\",\n  \"source\": \"checkout@2026-06-01#duplicates\",\n  \"quote\": \"Acknowledge a completed event without replaying its payment.\"\n}",
+      "elapsed_ms": 6107.36,
+      "input_tokens": 318,
+      "output_tokens": 69
+    },
+    "f008f3903b4522d0aef8c4f985970519c1c5453d47a9c6e5ed488780f4dcbfa1": {
+      "content": "{\n  \"reason\": \"The answer matches the requested facts supported by Reference.\",\n  \"verdict\": \"pass\",\n  \"answer_quote\": \"Attach the post-maintenance smoke test result and the change ticket.\",\n  \"reference_quote\": \"The maintenance record requires the change ticket and the result of the smoke test after maintenance.\"\n}",
+      "elapsed_ms": 9630.12,
+      "input_tokens": 278,
+      "output_tokens": 74
+    },
+    "f64360931aaf1dcea0ade4f417c02c3aff329902988d0388a1d7cf90d27c25cc": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"four\",\n  \"source\": \"payments@2026-06-01#rate-limit\",\n  \"quote\": \"set the billing connector concurrency to four\"\n}",
+      "elapsed_ms": 5345.97,
+      "input_tokens": 350,
+      "output_tokens": 58
+    },
+    "fbe04b3b1bf8be874faceedc4b1c8c55e85cece30f99c4da5b198c1f1e6600a2": {
+      "content": "{\n  \"reason\": \"The answer states that the warm replicas should be deployed in zone B, but the reference specifies they should be deployed in zone D.\",\n  \"verdict\": \"fail\",\n  \"answer_quote\": \"Deploy the warm replicas in zone B.\",\n  \"reference_quote\": \"Deploy warm replicas in zone D.\"\n}",
+      "elapsed_ms": 10650.21,
+      "input_tokens": 269,
+      "output_tokens": 75
+    },
+    "fe288d8bffeba5ee455a89228859e0a6fce7a21176dec0d026909f5a2599baea": {
+      "content": "{\n  \"status\": \"answered\",\n  \"answer\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\",\n  \"source\": \"checkout@2026-01-01#backlog\",\n  \"quote\": \"If checkout queue age stays above 120 seconds for five minutes, add two worker replicas.\"\n}",
+      "elapsed_ms": 8436.32,
+      "input_tokens": 339,
+      "output_tokens": 85
+    }
+  }
+}

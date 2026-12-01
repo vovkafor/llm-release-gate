@@ -1,0 +1,12 @@
+{
+  "k": 3,
+  "max_recall_drop": 0.0,
+  "max_mrr_drop": 0.0,
+  "min_baseline_recall": 1.0,
+  "judge_model": "opsgate-mistral",
+  "judge_seeds": [41, 67, 103],
+  "judge_min_agreement": 0.83,
+  "judge_min_fail_precision": 0.90,
+  "judge_min_fail_recall": 0.80,
+  "judge_min_labels_per_class": 6
+}

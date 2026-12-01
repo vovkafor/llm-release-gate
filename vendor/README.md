@@ -1,0 +1,1 @@
+The corpus parser, search implementation and the synthetic runbook files in fixtures/runbooks are unchanged from [Ops RAG at 34c7715](https://github.com/vovkafor/ops-rag/tree/34c7715641dbfd4867482853393085bd877592f5), another project in this portfolio. This gate uses the dependency-free BM25 path. Pinning their source keeps both local and CI evaluation independent of the network.

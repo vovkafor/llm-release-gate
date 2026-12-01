@@ -1,0 +1,7 @@
+{
+  "baseline": {"prompt":"baseline", "model":"opsgate-mistral", "retrieval":"dated", "citations":"exact"},
+  "fixed": {"prompt":"fixed", "model":"opsgate-mistral", "retrieval":"dated", "citations":"exact"},
+  "prompt-regression": {"prompt":"baseline", "throttling_prompt":"prompt-regression", "model":"opsgate-mistral", "retrieval":"dated", "citations":"exact"},
+  "retrieval-regression": {"prompt":"baseline", "model":"opsgate-mistral", "retrieval":"first-revision", "citations":"exact"},
+  "citation-regression": {"prompt":"baseline", "model":"opsgate-mistral", "retrieval":"dated", "citations":"add-punctuation"}
+}
