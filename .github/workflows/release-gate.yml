@@ -54,6 +54,17 @@ jobs:
         env:
           CANDIDATE: ${{ inputs.candidate || 'fixed' }}
         run: python -m releasegate compare --baseline baseline --candidate "$CANDIDATE" --out reports/candidate
+      - name: Require a clean pass for automatic release
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("reports/candidate/report.json").read_text(encoding="utf-8"))
+          verdict = report["status"]
+          if verdict != "PASS":
+              raise SystemExit(f"Automatic release requires PASS. Received {verdict}. See the job summary.")
+          PY
       - name: Publish job summary
         if: always()
         run: |
