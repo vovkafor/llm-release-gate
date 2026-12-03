@@ -4,9 +4,15 @@
 
 **Блокирует изменение модели или промпта, если ответ стал хуже, даже когда цитата дословная.**
 
-[**Открыть демо →**](https://vovkafor.github.io/llm-release-gate/prompt-regression/) · [Локальный запуск](README.md#run-locally) · [Доказательства и ограничения](docs/engineering.md)
+[**Интерактивное демо →**](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=ru) · [Видеообзор](docs/media/walkthrough.webm) · [Локальный запуск](#локальный-запуск)
 
-[![Открыть просмотр · LLM Release Gate](docs/demo.png)](https://vovkafor.github.io/llm-release-gate/prompt-regression/)
+| **3 заблокированы** | **1 прошёл** | **10 сценариев** |
+| --- | --- | --- |
+| Найденные регрессии | Исправленный кандидат | Синтетическая оценка |
+
+[![Открыть просмотр · LLM Release Gate](docs/demo.png)](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=ru)
+
+[Данные замеров](docs/demo.png)
 
 ## Что посмотреть в демо
 
@@ -24,10 +30,27 @@
 
 На **10 синтетических сценариях RAG** три намеренно сломанные версии заблокированы, исправленная прошла. Публичные отчёты воспроизводят сохранённые ответы моделей. Живой прогон описан отдельно.
 
+## Обзор проекта
+
+[Видеообзор](docs/media/walkthrough.webm) · [Интерактивное демо](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=ru)
+
 ## Локальный запуск
+
+Python 3.12+. Офлайн-команда воспроизводит ответы моделей и запускает настоящий поиск и валидаторы. Откройте reports/demo/index.html. Код 1 означает блокировку, 2 — ошибку оценки, 0 — прохождение или прохождение с ручной проверкой. В папке результата — JSON, HTML и сводка для CI.
 
 ```sh
 python3.12 -m releasegate demo --out reports/demo
 ```
 
-[Техническое руководство на английском](README.md#run-locally)
+## Воспроизведение проверок
+
+```sh
+python3.12 -m unittest discover -s tests -v
+python3.12 -m releasegate compare --candidate prompt-regression --out reports/blocked
+```
+
+## Как читать результаты
+
+В записанном прогоне оценщик совпал с 12/12 отдельных синтетических меток. Ошибка смысла блокирует релиз только при согласии голосов и валидных доказательствах. Если голоса расходятся, а детерминированные проверки прошли, нужен ручной разбор.
+
+[Техническое руководство](docs/engineering.md)

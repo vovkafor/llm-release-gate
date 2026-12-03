@@ -4,9 +4,15 @@
 
 **Блокує зміну моделі чи промпту, коли відповідь погіршилась, навіть якщо цитата дослівна.**
 
-[**Відкрити демо →**](https://vovkafor.github.io/llm-release-gate/prompt-regression/) · [Локальний запуск](README.md#run-locally) · [Докази й обмеження](docs/engineering.md)
+[**Інтерактивне демо →**](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=uk) · [Відеоогляд](docs/media/walkthrough.webm) · [Локальний запуск](#локальний-запуск)
 
-[![Відкрити перегляд · LLM Release Gate](docs/demo.png)](https://vovkafor.github.io/llm-release-gate/prompt-regression/)
+| **3 заблоковано** | **1 пройшов** | **10 сценаріїв** |
+| --- | --- | --- |
+| Виявлені регресії | Виправлений кандидат | Синтетична оцінка |
+
+[![Відкрити перегляд · LLM Release Gate](docs/demo.png)](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=uk)
+
+[Докази вимірювань](docs/demo.png)
 
 ## Що подивитися в демо
 
@@ -24,10 +30,27 @@
 
 На **10 синтетичних сценаріях RAG** три навмисно зіпсовані версії заблоковано, виправлена версія пройшла. Публічні звіти відтворюють збережені відповіді моделей. Живий прогін описано окремо.
 
+## Огляд проєкту
+
+[Відеоогляд](docs/media/walkthrough.webm) · [Інтерактивне демо](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=uk)
+
 ## Локальний запуск
+
+Python 3.12+. Офлайн-команда відтворює відповіді моделей і запускає справжні пошук та валідатори. Відкрийте reports/demo/index.html. Код завершення 1 означає блокування, 2 — помилку оцінювання, 0 — проходження або проходження з ручним переглядом. Папка результатів містить JSON, HTML і зведення для CI.
 
 ```sh
 python3.12 -m releasegate demo --out reports/demo
 ```
 
-[Технічний посібник англійською](README.md#run-locally)
+## Відтворення перевірок
+
+```sh
+python3.12 -m unittest discover -s tests -v
+python3.12 -m releasegate compare --candidate prompt-regression --out reports/blocked
+```
+
+## Як читати результати
+
+У записаному прогоні оцінювач збігся з 12/12 окремих синтетичних міток. Семантична помилка блокує реліз лише за узгоджених голосів із чинними доказами. За розбіжності голосів і проходження детермінованих перевірок потрібен ручний перегляд.
+
+[Технічний посібник](docs/engineering.md)

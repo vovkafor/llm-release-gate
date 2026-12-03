@@ -4,9 +4,15 @@
 
 **Block a model or prompt change when its answer gets worse, even if the citation is valid.**
 
-[**See the demo →**](https://vovkafor.github.io/llm-release-gate/prompt-regression/) · [Run locally](#run-locally) · [Evidence and limits](docs/engineering.md)
+[**Interactive demo →**](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=en) · [Video walkthrough](docs/media/walkthrough.webm) · [Run locally](#run-locally)
 
-[![Four release candidates with three blocked results and one pass](docs/demo.png)](https://vovkafor.github.io/llm-release-gate/prompt-regression/)
+| **3 blocked** | **1 passed** | **10 cases** |
+| --- | --- | --- |
+| Regressions detected | Corrected candidate | Synthetic evaluation |
+
+[![Four release candidates with three blocked results and one pass](docs/demo.png)](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=en)
+
+[Measurement evidence](docs/demo.png)
 
 ## What to look for
 
@@ -35,49 +41,27 @@ On **10 synthetic RAG cases**, the demo blocks three deliberately defective cand
 
 [All candidate reports](https://vovkafor.github.io/llm-release-gate/)
 
-## What the gate caught
+## Project walkthrough
 
-Ten synthetic Ops RAG cases cover historical runbook versions, answers with citations and unsupported questions. Recall@3 here counts how many of the eight answerable questions retrieved the labeled passage in the top three.
-
-| Candidate | Recall@3 | Reader checks | Release decision |
-| --- | ---: | ---: | --- |
-| Baseline | 8/8 | 10/10 | Reference |
-| [Prompt regression](https://vovkafor.github.io/llm-release-gate/prompt-regression/) | 8/8 | 10/10 | Blocked · wrong answer |
-| [Retrieval regression](https://vovkafor.github.io/llm-release-gate/retrieval-regression/) | 1/8 | 3/10 | Blocked · outdated runbook |
-| [Citation regression](https://vovkafor.github.io/llm-release-gate/citation-regression/) | 8/8 | 2/10 | Blocked · altered quote |
-| [Corrected candidate](https://vovkafor.github.io/llm-release-gate/fixed/) | **8/8** | **10/10** | **Pass** |
-
-The judge matched **12/12** reference labels on a separate synthetic set, with zero false blocks on that set. A semantic regression blocks only when the qualified judge unanimously passes the baseline and fails the candidate, with each vote backed by valid evidence. Split votes and invalid evidence go to review when the deterministic checks pass. [Evaluation protocol](docs/engineering.md)
+[Video walkthrough](docs/media/walkthrough.webm) · [Interactive demo](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=en)
 
 ## Run locally
 
-Use Python 3.12 or later. The demo runs retrieval and validators locally. It replays recorded model responses and needs no API key, package install or model download.
+Python 3.12+. The offline command replays model responses and runs the actual retrieval and validators. Open reports/demo/index.html. For CI, a blocked comparison exits 1, an evaluation error exits 2, and a pass or pass requiring review exits 0. Find the JSON, HTML and job summary in the output folder.
 
-~~~sh
-git clone https://github.com/vovkafor/llm-release-gate.git
-cd llm-release-gate
-python -m releasegate demo --out reports/demo
-~~~
+```sh
+python3.12 -m releasegate demo --out reports/demo
+```
 
-Open **reports/demo/index.html** in a browser. To reproduce a failing gate, run the command below. It writes HTML, JSON and a GitHub job summary and exits with status **1**.
+## Reproduce the checks
 
-~~~sh
-python -m releasegate compare --candidate prompt-regression --out reports/blocked
-~~~
+```sh
+python3.12 -m unittest discover -s tests -v
+python3.12 -m releasegate compare --candidate prompt-regression --out reports/blocked
+```
 
-For a single comparison, exit **0** means pass or pass with review, and **2** means an evaluation error. From GitHub Actions, choose **Run workflow** and select a candidate to see the corresponding CI result and downloadable evidence.
+## How to interpret the results
 
-## Verification
+The judge matches 12/12 separate synthetic labels in the recorded run. A semantic issue blocks release only when qualified votes agree and have valid evidence. Split votes go to review when the deterministic checks pass.
 
-~~~sh
-python -m unittest discover -s tests -v
-python -m pip install -r requirements-dev.txt
-python -m mypy releasegate vendor tests
-~~~
-
-~~~sh
-docker build -t llm-release-gate .
-docker run --rm llm-release-gate compare --candidate fixed
-~~~
-
-[Live inference and model capture](docs/engineering.md) · [Ops RAG source project](https://github.com/vovkafor/ops-rag)
+[Technical guide](docs/engineering.md)
