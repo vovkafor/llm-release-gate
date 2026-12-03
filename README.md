@@ -6,6 +6,10 @@
 
 [**Interactive demo →**](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=en) · [Video walkthrough](docs/media/walkthrough.webm) · [Run locally](#run-locally)
 
+## Why I built it
+
+I wanted a concrete test for a failure that ordinary assertions miss: an AI can quote the right source and still recommend the wrong action. I built a release gate that shows which checks passed, where an answer changed meaning, and what evidence justified blocking the change.
+
 | **3 blocked** | **1 passed** | **10 cases** |
 | --- | --- | --- |
 | Regressions detected | Corrected candidate | Synthetic evaluation |
@@ -13,6 +17,10 @@
 [![Four release candidates with three blocked results and one pass](docs/demo.png)](https://vovkafor.github.io/routine-studio/showcase/?project=llm-release-gate&lang=en)
 
 [Measurement evidence](docs/demo.png)
+
+## Results at a glance
+
+![Reader checks passed](docs/portfolio-evidence.en.svg)
 
 ## What to look for
 
