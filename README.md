@@ -1,16 +1,20 @@
 # LLM Release Gate
 
-**Catch RAG regressions before release. See the evidence behind every decision.**
+**English** · [Українська](README.uk.md) · [Русский](README.ru.md)
 
-LLM Release Gate compares a baseline and a candidate in GitHub Actions. It checks retrieval, response format, abstention and citations, then uses a calibrated judge to flag changes in what the answer actually says.
+**Block a model or prompt change when its answer gets worse, even if the citation is valid.**
 
-[Open the live demo](https://vovkafor.github.io/llm-release-gate/) · [Inspect a blocked release](https://vovkafor.github.io/llm-release-gate/prompt-regression/) · [View CI runs](https://github.com/vovkafor/llm-release-gate/actions)
+[**See the demo →**](https://vovkafor.github.io/llm-release-gate/prompt-regression/) · [Run locally](#run-locally) · [Evidence and limits](docs/engineering.md)
 
-[![Four candidate builds in the LLM Release Gate demo, three blocked and one passed](docs/demo.png)](https://vovkafor.github.io/llm-release-gate/)
+[![Four release candidates with three blocked results and one pass](docs/demo.png)](https://vovkafor.github.io/llm-release-gate/prompt-regression/)
 
-## A correct citation can hide a wrong answer
+## What to look for
 
-In one demo, the candidate tells an operator to set billing concurrency to **twelve** after HTTP 429. Its verbatim citation says to set it to **four**. Search and citation checks pass. The semantic judge blocks the change after all three valid votes identify the contradiction. The report shows both answers, the exact runbook revision and each vote. [Read the runbook](fixtures/runbooks/payments--2026-06-01.md?plain=1#L6) · [Inspect the evidence](https://vovkafor.github.io/llm-release-gate/prompt-regression/)
+Open the blocked release. After a billing API returns HTTP 429, the candidate recommends a concurrency of **12**. Its own source says **4**. Inspect the parallel answers, quoted runbook, and the judge’s votes.
+
+## How it works
+
+Baseline + candidate → run the same cases → check search and citations → judge meaning → CI verdict with evidence.
 
 ~~~mermaid
 flowchart LR
@@ -20,6 +24,16 @@ flowchart LR
     C --> D["Check answer meaning with the qualified judge"]
     D --> E
 ~~~
+
+## Where it helps
+
+Use the gate before merging a prompt or retrieval change. It reports the specific cases that failed and why.
+
+## What I verified
+
+On **10 synthetic RAG cases**, the demo blocks three deliberately defective candidates and passes the corrected one. Public reports replay recorded model outputs. A separate protocol documents live capture.
+
+[All candidate reports](https://vovkafor.github.io/llm-release-gate/)
 
 ## What the gate caught
 
